@@ -1,0 +1,18 @@
+[package]
+name = "twice-told"
+version = "0.1.0"
+license = "MIT"
+publish = false
+edition = "2024"
+
+[dependencies]
+tree-sitter = "0.27.3"
+tree-sitter-c-sharp = "0.25.1"
+tree-sitter-go = "0.25.0"
+tree-sitter-python = "0.25.0"
+tree-sitter-typescript = "0.23.2"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

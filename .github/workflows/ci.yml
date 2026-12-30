@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, bundled: linux-x86_64/twice-told }
+          - { os: macos-latest, bundled: macos-universal/twice-told }
+          - { os: windows-latest, bundled: windows-x86_64/twice-told.exe }
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cargo test --locked
+        working-directory: engine
+      - name: The bundled executable passes the same tests
+        run: cargo test --locked
+        working-directory: engine
+        env:
+          TWICE_TOLD: ../plugins/twice-told/skills/twice-told/scripts/bin/${{ matrix.bundled }}
+      - name: The skill's script starts it
+        run: plugins/twice-told/skills/twice-told/scripts/twice-told . | grep ' files, '
+      - name: It was built from this source
+        if: runner.os != 'macOS'
+        run: engine/build.sh --check

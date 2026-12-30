@@ -1,0 +1,12 @@
+{
+  "name": "twice-told",
+  "interface": { "displayName": "Twice Told" },
+  "plugins": [
+    {
+      "name": "twice-told",
+      "source": { "source": "local", "path": "./plugins/twice-told" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

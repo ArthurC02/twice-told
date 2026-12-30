@@ -1,0 +1,10 @@
+#!/bin/sh
+bin="$(dirname -- "$0")/bin"
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64) exec "$bin/linux-x86_64/twice-told" "$@" ;;
+  Darwin-*) exec "$bin/macos-universal/twice-told" "$@" ;;
+  MINGW*|MSYS*|CYGWIN*) exec "$bin/windows-x86_64/twice-told.exe" "$@" ;;
+esac
+found=$(command -v twice-told) && exec "$found" "$@"
+echo "twice-told: no executable for $(uname -s)-$(uname -m) is bundled; build engine/ with cargo and put twice-told on PATH" >&2
+exit 127

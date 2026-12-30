@@ -1,0 +1,12 @@
+{
+  "name": "twice-told",
+  "owner": { "name": "ArthurC02" },
+  "metadata": { "description": "The Twice Told plugin: finds code written again under another name." },
+  "plugins": [
+    {
+      "name": "twice-told",
+      "source": "./plugins/twice-told",
+      "description": "Finds code that was written again under another name instead of being reused."
+    }
+  ]
+}
