@@ -1,8 +1,8 @@
 {
   "name": "twice-told",
   "displayName": "Twice Told",
-  "version": "0.1.1",
-  "description": "Finds code that was written again under another name instead of being reused, and helps a coding agent judge and merge it. Reads C#, Go, TypeScript and Python.",
+  "version": "0.2.0",
+  "description": "Finds code that was written again under another name instead of being reused, and helps a coding agent judge and merge it. Reads C#, Go, TypeScript and Python. Also asks seven questions about a change that hold in every language.",
   "author": { "name": "ArthurC02" },
   "license": "MIT",
   "keywords": ["reuse", "duplicate-code", "refactoring", "code-review"]
