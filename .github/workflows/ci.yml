@@ -26,6 +26,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Format and lints
+        if: runner.os == 'Linux'
+        run: cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings
+        working-directory: engine
       - run: cargo test --locked
         working-directory: engine
       - name: The bundled executable passes the same tests

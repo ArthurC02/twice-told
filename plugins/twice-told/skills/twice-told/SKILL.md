@@ -23,7 +23,7 @@ scripts/twice-told --since HEAD
 
 Give the script's full path; in PowerShell or cmd use `scripts\twice-told.cmd`. Run it before each commit: a copy found afterwards costs a second change. The commit is where the work began: `HEAD` for what is not committed yet, `origin/main` for a whole branch. Files that git does not know yet are included. It lists only groups in which a changed line has a part, usually none.
 
-Each line has five columns, separated by tabs: score, kind, name, places (`file:line | file:line`), and the code of the last place. The last line of the output counts files and functions; without it, the run failed. `0 files` means that nothing was read, not that nothing is repeated.
+Each line has five columns, separated by tabs: score, kind, name, places (`file:line | file:line`), and the code of the last place. The last line of the output counts files and functions; without it, the run failed. `0 files` means that nothing was read, not that nothing is repeated. A file that was not read, or only in part, is named on the error output.
 
 | Kind | Means |
 |---|---|
@@ -31,7 +31,7 @@ Each line has five columns, separated by tabs: score, kind, name, places (`file:
 | `same code in two functions` | the same statement or expression in two functions, with no function of its own yet |
 | `same constant under two names` | one long value, declared twice |
 
-For code, the score is how rare its names are: above 15 mostly worth a change, 6 to 10 often an idiom of the language. For a constant it is the length of the value divided by the number of places, so it says little: judge a constant by its reason, whatever its score.
+For code, the score is how rare its names are: above 15 mostly worth a change, 6 to 10 often an idiom of the language. For a constant it is half the length of the value, so it says little: judge a constant by its reason.
 
 ## Judge each line
 
@@ -68,7 +68,7 @@ Without `--since` it lists everything; expect hundreds of lines in a large repos
 |---|---|
 | `--since <commit>` | only groups a line changed after the commit has a part in |
 | `--only <text>` | only files whose path contains the text; what lies outside is not compared |
-| `--score <n>` | lowest score, default 6; constants are listed whatever their score |
+| `--score <n>` | lowest score, default 6 |
 | `--weight <n>` | smallest function body looked for, default 2 |
 | `--tests` | test files too; without it `--only tests` reads nothing |
 

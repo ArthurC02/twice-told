@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "twice-told",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Finds code that was written again under another name instead of being reused, and helps a coding agent judge and merge it. Reads C#, Go, TypeScript and Python.",
   "author": { "name": "ArthurC02" },
   "license": "MIT",
