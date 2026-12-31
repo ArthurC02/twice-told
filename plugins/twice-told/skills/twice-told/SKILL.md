@@ -18,10 +18,10 @@ Search for the distinctive part of what you are about to write: the library call
 Run the script in this skill's folder from the root of the repository:
 
 ```bash
-scripts/twice-told --since origin/main
+scripts/twice-told --since HEAD
 ```
 
-Give the script's full path; in PowerShell or cmd use `scripts\twice-told.cmd`. The commit is where the work began: `HEAD` for what is not committed yet, the main branch for a whole branch. Files that git does not know yet are included. It lists only groups in which a changed line has a part, usually none.
+Give the script's full path; in PowerShell or cmd use `scripts\twice-told.cmd`. Run it before each commit: a copy found afterwards costs a second change. The commit is where the work began: `HEAD` for what is not committed yet, `origin/main` for a whole branch. Files that git does not know yet are included. It lists only groups in which a changed line has a part, usually none.
 
 Each line has five columns, separated by tabs: score, kind, name, places (`file:line | file:line`), and the code of the last place. The last line of the output counts files and functions; without it, the run failed.
 
@@ -37,9 +37,22 @@ The score is how rare the names in the code are: above 15 mostly worth a change,
 
 Read the places before deciding. Merge when both must change together: a rule, a format, a pattern, a limit that has one reason. Leave them apart when they are alike by chance, when the shared form would need a flag to tell its callers apart, or when a merge would make one module depend on another it may not use. A language idiom such as `if err != nil { return nil, err }` is no finding.
 
+Usually apart:
+
+- equal numbers or texts with different reasons: a retry count and a page size are not one constant because both are 5;
+- a pair of opposite operations, such as read and write, and types that differ on purpose, such as two kinds of id;
+- a test that states its expected value itself: taken from the product, it would agree with a wrong product;
+- a line or two whose shared form needs more parameters than it saves lines.
+
+The third copy settles a doubt. Two may be chance; three show a missing name.
+
+When the project has a place for it, write down what was left apart and why, so that the next clean-up does not judge it again.
+
 ## Merge
 
-1. Keep the one in the place every caller may depend on, under the name that says what it does; move it there if neither fits.
+First ask whether any copy is still needed. Deleting one is better than merging two.
+
+1. Keep the one in the place every caller may depend on, under the name that says what it does; move it there if neither fits. Often that is beside the smaller function all copies call.
 2. Compare the edges before replacing: empty and missing values, upper and lower case, culture and time zone, one character or all of them, order, and what is thrown. A value that is stored or sent, such as a hash, keeps its exact form.
 3. Replace every place in the row, then delete what nobody calls, with its tests.
 4. Run the tests of the callers, then the script again: the row is gone.
